@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Enhanced Course Development Framework: a proposal for NLU Learning Experience Design</title>
+<meta name="description" content="A five-step, human-centered framework for using AI in course development, mapped to Quality Matters general standards, with a faculty development path and a responsible-use checklist. Independent proposal by Keith Pace, D.M.E.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#10151a);--card:light-dark(#fff,#1a2128);--ink:light-dark(#15212b,#e7eef4);--mute:light-dark(#4b5b68,#a9b7c3);
+--line:light-dark(#cfd9e2,#2e3b47);--act:light-dark(#0b5d8a,#7cc4ee);--actink:light-dark(#fff,#08131c);
+--ai:light-dark(#5b3fa6,#c3b0ff);--aibg:light-dark(#f1ecfc,#251f38);--hu:light-dark(#1d6b45,#7ddaa6);--hubg:light-dark(#e3f3e9,#15301f);
+--qm:light-dark(#8a4b00,#ffc27a);--qmbg:light-dark(#fdf0de,#33250f);--acc:light-dark(#d8a400,#e8c547)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,Arial,sans-serif;overflow-x:clip}
+a{color:var(--act)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:10px 14px;z-index:9}
+.skip:focus{left:8px}
+.band{background:var(--card);border-bottom:1px solid var(--line)}
+.band .in{max-width:1200px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:14px}
+.band b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:17px;letter-spacing:.02em}
+.band span{color:var(--mute)}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px)}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:14.5px}
+.lede{font-size:19px;max-width:68ch}
+section{margin:44px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.pills li{border:1px solid var(--line);background:var(--card);padding:6px 12px;font-size:14.5px;font-weight:600}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.principles .card{border-top:5px solid var(--act)}
+.principles p{font-size:15.5px;margin:0}
+/* step rail */
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.rail button{width:100%;min-height:72px;font:600 15px/1.25 Barlow,Arial,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-top:6px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.rail button .n{display:block;font:700 13px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.rail button[aria-selected=true]{border-top-color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
+.rail button.done{border-top-color:var(--hu)}
+.rail button.done .n::after{content:" · checked";color:var(--hu)}
+.panel{margin-top:14px}
+.panel[hidden]{display:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.col{padding:16px;border:1px solid var(--line);background:var(--bg)}
+.col h3{display:flex;gap:8px;align-items:center}
+.tag{display:inline-block;font:700 12px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px}
+.col.ai{border-top:5px solid var(--ai)}.col.ai .tag{background:var(--aibg);color:var(--ai)}
+.col.hu{border-top:5px solid var(--hu)}.col.hu .tag{background:var(--hubg);color:var(--hu)}
+.col.qm{border-top:5px solid var(--qm)}.col.qm .tag{background:var(--qmbg);color:var(--qm)}
+.col ul{margin:0;padding-left:20px}.col li{margin:0 0 8px;font-size:15.5px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;cursor:pointer;min-height:28px}
+.checks input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--hu)}
+.prompt{margin-top:14px;border-left:4px solid var(--ai);background:var(--aibg);padding:12px 16px}
+.prompt b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ai)}
+.prompt p{margin:4px 0 0;font-size:15.5px}
+.stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:700 16px/1 Barlow,Arial,sans-serif;min-height:46px;padding:12px 18px;border:0;background:var(--act);color:var(--actink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+/* QM map */
+.qmgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;padding:0;list-style:none}
+.qmgrid li{border:1px solid var(--line);background:var(--card);padding:12px;font-size:15px}
+.qmgrid li strong{display:block;font:700 22px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--qm);margin-bottom:4px}
+.qmgrid li .where{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
+.qmgrid li.hit{border-color:var(--qm);background:var(--qmbg);box-shadow:inset 0 0 0 1px var(--qm)}
+/* faculty path */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;padding:0;list-style:none;counter-reset:p}
+.path li{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 16px 16px;counter-increment:p}
+.path li+li{border-left:0}
+.path li::before{content:counter(p);position:absolute;top:-14px;left:14px;width:28px;height:28px;border-radius:50%;background:var(--act);color:var(--actink);font:800 15px/28px Barlow,sans-serif;text-align:center}
+.path li h3{margin-top:4px}
+.path li p{font-size:15px;margin:0 0 6px}
+.path li .out{font-size:14px;color:var(--mute)}
+/* responsible use */
+.ru{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;margin-top:14px;align-items:start}
+.meter{height:12px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--hu);transition:width .25s}
+@media (prefers-reduced-motion:reduce){.meter span{transition:none}}
+.status{font-weight:700}
+/* cohesion */
+.layers{display:grid;gap:10px;margin-top:14px}
+.layers details{background:var(--card);border:1px solid var(--line)}
+.layers summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:48px;display:flex;gap:10px;align-items:center}
+.layers summary .k{font:700 13px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);width:84px;flex:none}
+.layers .in{padding:0 16px 14px 110px}
+.layers .in p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;background:var(--card);margin-top:14px;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{border-left:4px solid var(--acc);padding:12px 16px;background:var(--card);margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14.5px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+ .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols,.ru{grid-template-columns:1fr}
+ .qmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path{grid-template-columns:1fr 1fr;gap:22px 0}
+ .path li+li{border-left:1px solid var(--line)}
+ .layers .in{padding:0 16px 14px}
+}
+@media (max-width:520px){.rail,.qmgrid,.path{grid-template-columns:1fr}}
+@media print{.rail,.stepnav{display:none}.panel[hidden]{display:block}.band{border:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="band"><div class="in"><b>AI-Enhanced Course Development</b><span>An independent proposal for a Learning Experience Design team, prepared by Keith Pace, D.M.E.</span></div></div>
+
+<main id="main" class="wrap">
+<header>
+  <h1>An AI-enhanced course development framework</h1>
+  <p class="lede">Five familiar steps, one shared way of working. At every step, AI does the first draft and the heavy lifting, people make the decisions, and Quality Matters standards keep the target clear.</p>
+  <p class="small mute">This framework is built around the five-step course development process that NLU's Learning Experience Design team publishes (Kickoff, Design, Credit Hour Compliance, Build, Quality Review and Launch). It's a thought-partner draft, not an official NLU document. Quality Matters (QM) references point to the general standards of the QM Higher Education Rubric and are meant as QM-informed alignment, not certification.</p>
+  <ul class="pills" aria-label="What this framework aims for">
+    <li>Faster builds, same quality bar</li>
+    <li>Faculty own the content</li>
+    <li>Accessible from the first draft</li>
+    <li>One cohesive approach across the institution</li>
+  </ul>
+</header>
+
+<section aria-labelledby="principles-h">
+  <h2 id="principles-h">Four principles</h2>
+  <div class="principles">
+    <div class="card"><h3>Plan first, then speed up</h3><p>AI goes into a process that already works. Each step names where it helps and where it doesn't.</p></div>
+    <div class="card"><h3>A human signs every gate</h3><p>Nothing AI drafts reaches students until a designer, faculty member or reviewer has checked it.</p></div>
+    <div class="card"><h3>Faculty voice stays central</h3><p>AI frees designers for the faculty partnership. It never replaces the subject matter expert.</p></div>
+    <div class="card"><h3>Same tools, same rules, everywhere</h3><p>One prompt library, one set of guidelines and one front door, so every college works the same way.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="steps-h">
+  <h2 id="steps-h">The five steps, with AI and human checks</h2>
+  <p>Choose a step to see where AI helps, the human check that goes with it, and the QM general standards it supports. Tick the human checks as you go: a step turns green when all its checks are done, and the QM map below lights up.</p>
+  <div role="tablist" aria-label="Course development steps" class="rail" id="rail"></div>
+  <div id="panels"></div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</section>
+
+<section aria-labelledby="qm-h">
+  <h2 id="qm-h">Quality Matters coverage map</h2>
+  <p>Each QM general standard is supported at a specific step, so quality is built in along the way instead of inspected only at the end. Highlighted standards are covered by the steps you've checked above.</p>
+  <ul class="qmgrid" id="qmgrid"></ul>
+  <p class="small mute" id="qmcount" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="fd-h">
+  <h2 id="fd-h">Faculty development path</h2>
+  <p>Faculty development is what makes the framework stick. Each stage is short, practical and tied to a course the faculty member is actually building.</p>
+  <ol class="path">
+    <li><h3>Explore</h3><p>A 45-minute session: what AI can and can't do in course design, the institution's AI guidelines, and a tour of the AI Navigator.</p><p class="out">Outcome: knows the rules and the front door.</p></li>
+    <li><h3>Practice</h3><p>A short self-paced module in D2L. Faculty use a shared prompt to draft outcomes or a rubric for their own course, then critique the result.</p><p class="out">Outcome: one AI-assisted draft, revised by the faculty member.</p></li>
+    <li><h3>Co-design</h3><p>During a real development cycle, the designer and faculty member use AI side by side at the Design and Build steps, with the human checks in this framework.</p><p class="out">Outcome: a course built with the framework, start to finish.</p></li>
+    <li><h3>Lead</h3><p>Faculty AI fellows: a small cohort per college shares examples, adds tested prompts to the library and mentors colleagues.</p><p class="out">Outcome: peer champions in every college.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="ru-h">
+  <h2 id="ru-h">Responsible-use checklist</h2>
+  <p>Run this before anything AI-assisted goes into a course. It's the same list at every step and in every college.</p>
+  <div class="ru">
+    <fieldset class="card" style="margin:0">
+      <legend class="sr">Responsible-use checks</legend>
+      <ul class="checks" id="ruList">
+        <li><label><input type="checkbox"> <span><strong>Human review.</strong> A designer or faculty member read and edited every AI-drafted item.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Faculty own the content.</strong> The subject matter expert approved anything that states disciplinary content.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>No student data.</strong> No names, grades, submissions or other FERPA-protected information went into an AI tool.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Approved tools only.</strong> The work used tools on the institution's approved list, as shown in the AI Navigator.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Transparency.</strong> The course and the development record say where AI was used and what it did.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Accessibility check.</strong> AI-drafted alt text, captions and pages were checked by a person and with an accessibility checker.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Accuracy and sources.</strong> Facts, citations and links were verified, and materials respect copyright and OER licenses.</span></label></li>
+        <li><label><input type="checkbox"> <span><strong>Bias and inclusion.</strong> Examples, names and scenarios were reviewed for bias and reflect the students the course serves.</span></label></li>
+      </ul>
+    </fieldset>
+    <div class="card" aria-live="polite">
+      <h3>Ready to publish?</h3>
+      <div class="meter" aria-hidden="true"><span id="ruBar"></span></div>
+      <p class="status" id="ruStatus">0 of 8 checks done.</p>
+      <p class="small mute">If any check can't be ticked, the item goes back to the designer before the Quality Review step.</p>
+      <button class="btn ghost" type="button" id="ruReset">Clear checklist</button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="co-h">
+  <h2 id="co-h">Weaving it into the institution</h2>
+  <p>The goal is cohesiveness: every college uses AI the same careful way, so faculty and students get a consistent experience. Five layers make that happen. Open each one for detail.</p>
+  <div class="layers">
+    <details><summary><span class="k">Front door</span>The AI Navigator as the single starting point</summary><div class="in"><p>Point faculty and designers to one place for approved tools, guidelines and this framework. The LXD team keeps the course-design pages of that guide current, so the advice in the Navigator and in development meetings always matches.</p></div></details>
+    <details><summary><span class="k">Shared kit</span>A tested prompt library and AI-ready templates</summary><div class="in"><p>A small, versioned library of prompts for each step (outcomes, alignment checks, workload estimates, rubrics, alt text) that designers have tested. Master templates in D2L include notes on where AI-assisted content is allowed and how it's labeled.</p></div></details>
+    <details><summary><span class="k">Governance</span>Light, shared decision-making</summary><div class="in"><p>A small working group (LXD, faculty, library, IT, accessibility and academic integrity) reviews new tools, updates the responsible-use checklist each term, and keeps policy and practice in step with HLC and federal accessibility expectations.</p></div></details>
+    <details><summary><span class="k">People</span>Faculty development and designer practice</summary><div class="in"><p>The four-stage faculty path above, plus a monthly designer practice session where the team compares what worked, retires prompts that didn't, and keeps everyone's skills current.</p></div></details>
+    <details><summary><span class="k">Evidence</span>Measure, share, adjust</summary><div class="in"><p>Track a few measures each term and share them openly, so investment in course development goes where it makes the biggest difference for students.</p></div></details>
+  </div>
+
+  <table>
+    <caption class="sr">Measures of success</caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col">What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Development cycle time</td><td>Weeks from kickoff to launch, compared with courses built before the framework.</td></tr>
+      <tr><td>First-pass quality review</td><td>Share of courses that meet QM-informed review standards without major revision.</td></tr>
+      <tr><td>Accessibility issues at launch</td><td>Checker findings and student accommodation requests per course.</td></tr>
+      <tr><td>Faculty experience</td><td>A short survey after each build: time spent, confidence, and willingness to build again.</td></tr>
+      <tr><td>Student experience</td><td>Course evaluation items on clarity, navigation and workload.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h3>Where to start: a 90-day pilot</h3>
+    <p>Pick three to five courses already scheduled for development, ideally from different colleges. Use the framework, the prompt library and the checklist on each, run the Explore and Practice stages with those faculty, and compare the measures above with recent builds. Then refine and scale.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Independent sample by Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a></p>
+  <p class="small">Not affiliated with or endorsed by National Louis University or Quality Matters. Process steps are summarized from NLU Learning Experience Design's public course development overview.</p>
+</footer>
+</main>
+
+<script>
+const QM=[
+ {n:1,t:"Course Overview and Introduction"},
+ {n:2,t:"Learning Objectives"},
+ {n:3,t:"Assessment and Measurement"},
+ {n:4,t:"Instructional Materials"},
+ {n:5,t:"Learning Activities and Learner Interaction"},
+ {n:6,t:"Course Technology"},
+ {n:7,t:"Learner Support"},
+ {n:8,t:"Accessibility and Usability"}
+];
+const STEPS=[
+ {name:"Kickoff",short:"Scope, roles, timeline",
+  intro:"Agree on scope, roles and timeline, and gather what already exists. AI helps everyone start from the same picture of the course.",
+  ai:["Summarize existing materials (old syllabus, prior shell, program outcomes) into a one-page starting brief.",
+      "Draft a project timeline and meeting agenda from the term calendar and the team's production calendar.",
+      "Suggest questions to ask the faculty member about students, goals and constraints."],
+  hu:["Designer and faculty member agree on scope, roles and timeline in person or on a call.",
+      "Faculty member confirms the brief reflects their course and their discipline.",
+      "Designer confirms no student records were included in uploaded materials."],
+  qm:[1,7],
+  prompt:"Here is last year's syllabus and the program outcomes. Summarize the course in one page: purpose, audience, outcomes, major assessments and open questions for the instructor."},
+ {name:"Design",short:"Course map with faculty SME",
+  intro:"The faculty subject matter expert builds the Course Map, activities and assessments, and a librarian finds current, accessible, affordable materials. AI is a drafting partner for both.",
+  ai:["Draft measurable module outcomes from course outcomes, and check verbs against the level of the course.",
+      "Run an alignment check: does every outcome have an activity and an assessment, and does every assessment map to an outcome?",
+      "Draft rubric criteria and activity ideas, including options that support Universal Design for Learning.",
+      "Help the librarian brainstorm search terms for OER and open materials."],
+  hu:["Faculty SME approves every outcome, activity and assessment on the Course Map.",
+      "Designer reviews alignment and cognitive level, not just AI's say-so.",
+      "Librarian verifies materials are current, accessible, licensed and affordable."],
+  qm:[2,3,4,5],
+  prompt:"Using these course outcomes, draft two to three measurable objectives per module and flag any outcome that has no matching assessment on this course map."},
+ {name:"Credit Hour Compliance",short:"Workload check",
+  intro:"Once the design is stable, check that student workload matches the credit-hour standard. AI makes the first estimate fast; people make the call.",
+  ai:["Estimate student time for each reading, video, discussion and assignment from page counts, video minutes and task types.",
+      "Total the estimates by week and flag weeks that are far over or under the target.",
+      "Draft a short workload summary for the compliance record."],
+  hu:["Designer checks estimates against the institution's credit-hour policy and workload guidelines.",
+      "Faculty member adjusts content where a week is overloaded or thin.",
+      "Final compliance sign-off is made and recorded by the responsible person, never by AI."],
+  qm:[1,3,5],
+  prompt:"For each item in this module list, estimate student time using these reading and viewing rates. Show the weekly total and flag weeks that differ from the target by more than 15%."},
+ {name:"Build",short:"D2L from master templates",
+  intro:"The designer builds the course in D2L Brightspace from the master template. AI speeds up production so there's more time for polish and for the faculty member.",
+  ai:["Turn approved Course Map content into consistent page text, module overviews and instructions in the template's voice.",
+      "Draft alt text, transcripts and caption cleanup for media.",
+      "Build small HTML interactives (self-checks, flip cards, scenarios) from approved content.",
+      "Draft quiz items and feedback from approved outcomes."],
+  hu:["Designer edits every AI-drafted page before it goes into the template.",
+      "Faculty member reviews disciplinary content, quiz items and feedback.",
+      "Accessibility check: headings, contrast, alt text, captions and keyboard use tested with a checker and by a person."],
+  qm:[1,4,6,7,8],
+  prompt:"Write a module overview page from this approved Course Map row, using our template's headings, plain language and a 'This week you will' list. Keep it under 200 words."},
+ {name:"Quality Review & Launch",short:"QM-informed review, sign-off",
+  intro:"Review against quality standards, fix what's found, then sign off and launch. AI is a second pair of eyes before the human review, not a replacement for it.",
+  ai:["Pre-review the course against a QM-informed checklist and list likely gaps for the reviewer.",
+      "Scan for broken links, missing alt text, inconsistent due dates and unclear instructions.",
+      "Draft the launch note to the faculty member and a short student-facing 'start here' announcement."],
+  hu:["A designer who didn't build the course conducts the quality review.",
+      "Faculty member and designer resolve findings together.",
+      "Final sign-off is recorded; AI use in the course is noted in the development record."],
+  qm:[1,2,3,4,5,6,7,8],
+  prompt:"Review this module export against the attached quality checklist. List likely gaps by standard, quote where you found each one, and mark anything you're unsure of for human review."}
+];
+const rail=document.getElementById('rail'),panels=document.getElementById('panels'),live=document.getElementById('live');
+let cur=0;const done=STEPS.map(()=>false);
+STEPS.forEach((s,i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.setAttribute('role','tab');b.id='tab'+i;b.setAttribute('aria-controls','panel'+i);
+ b.innerHTML='<span class="n">Step '+(i+1)+'</span>'+s.name;
+ b.addEventListener('click',()=>show(i,true));
+ b.addEventListener('keydown',e=>{
+  let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%5;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i+4)%5;if(e.key==='Home')j=0;if(e.key==='End')j=4;
+  if(j!==null){e.preventDefault();show(j,true);document.getElementById('tab'+j).focus();}
+ });
+ rail.appendChild(b);
+ const p=document.createElement('div');
+ p.className='panel card';p.id='panel'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab'+i);p.tabIndex=0;
+ const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+ p.innerHTML='<h3 style="font-size:22px">Step '+(i+1)+': '+s.name+'</h3><p>'+s.intro+'</p>'+
+ '<div class="cols">'+
+ '<div class="col ai"><h3><span class="tag">AI</span> Where AI helps</h3><ul>'+li(s.ai)+'</ul></div>'+
+ '<div class="col hu"><h3><span class="tag">Human</span> The human check</h3><ul class="checks">'+
+   s.hu.map((x,k)=>'<li><label><input type="checkbox" data-step="'+i+'"> <span>'+x+'</span></label></li>').join('')+'</ul></div>'+
+ '<div class="col qm"><h3><span class="tag">QM</span> Standards supported</h3><ul>'+s.qm.map(n=>'<li>GS '+n+': '+QM[n-1].t+'</li>').join('')+'</ul></div>'+
+ '</div>'+
+ '<div class="prompt"><b>Sample prompt from the shared library</b><p>'+s.prompt+'</p></div>'+
+ '<div class="stepnav"><button type="button" class="btn ghost" data-go="'+(i-1)+'"'+(i===0?' disabled':'')+'>Previous step</button>'+
+ '<button type="button" class="btn" data-go="'+(i+1)+'"'+(i===4?' disabled':'')+'>Next step</button></div>';
+ panels.appendChild(p);
+});
+panels.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const j=+g.dataset.go;show(j,true);document.getElementById('tab'+j).focus();}});
+panels.addEventListener('change',e=>{
+ const c=e.target;if(!c.matches('input[data-step]'))return;
+ const i=+c.dataset.step;const all=[...panels.querySelectorAll('input[data-step="'+i+'"]')];
+ const was=done[i];done[i]=all.every(x=>x.checked);
+ document.getElementById('tab'+i).classList.toggle('done',done[i]);
+ if(done[i]&&!was)live.textContent='Step '+(i+1)+', '+STEPS[i].name+', all human checks complete.';
+ drawQM();
+});
+function show(i){cur=i;STEPS.forEach((s,k)=>{const t=document.getElementById('tab'+k);t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;document.getElementById('panel'+k).hidden=k!==i;});}
+const qg=document.getElementById('qmgrid');
+function drawQM(){
+ const hit=new Set();STEPS.forEach((s,i)=>{if(done[i])s.qm.forEach(n=>hit.add(n));});
+ qg.innerHTML=QM.map(q=>{const where=STEPS.map((s,i)=>s.qm.includes(q.n)?s.name:null).filter(Boolean).join(', ');
+  return '<li class="'+(hit.has(q.n)?'hit':'')+'"><strong>GS '+q.n+'</strong>'+q.t+'<span class="where">Supported at: '+where+'</span>'+(hit.has(q.n)?'<span class="sr"> (covered by checked steps)</span>':'')+'</li>';}).join('');
+ document.getElementById('qmcount').textContent=hit.size+' of 8 general standards covered by the steps you have checked.';
+}
+show(0);drawQM();
+const ru=[...document.querySelectorAll('#ruList input')],bar=document.getElementById('ruBar'),st=document.getElementById('ruStatus');
+function drawRU(){const n=ru.filter(x=>x.checked).length;bar.style.width=(n/ru.length*100)+'%';
+ st.textContent=n===ru.length?'All 8 checks done. Ready for Quality Review.':n+' of 8 checks done.';}
+ru.forEach(x=>x.addEventListener('change',drawRU));
+document.getElementById('ruReset').addEventListener('click',()=>{ru.forEach(x=>x.checked=false);drawRU();ru[0].focus();});
+drawRU();
+</script>
+</body>
+</html>
